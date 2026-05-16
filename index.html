@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>送给振国 💖</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    font-family:"Microsoft YaHei",sans-serif;
+    background:radial-gradient(circle at top,#ffe4ec,#ffd6f3,#c7b3ff);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.title{
+    color:white;
+    font-size:34px;
+    text-shadow:0 0 20px rgba(255,80,160,0.8);
+}
+
+.subtitle{
+    color:#fff;
+    margin-top:10px;
+}
+
+.heart-container{
+    display:grid;
+    grid-template-columns:repeat(3,80px);
+    gap:18px;
+    margin-top:25px;
+}
+
+.heart{
+    font-size:34px;
+    cursor:pointer;
+    animation:float 3s infinite ease-in-out;
+    filter: drop-shadow(0 0 10px rgba(255,105,180,0.5));
+    transition:0.3s;
+}
+
+@keyframes float{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-8px);}
+    100%{transform:translateY(0px);}
+}
+
+.break{
+    animation:breakAnim 0.4s forwards;
+}
+
+@keyframes breakAnim{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.3) rotate(10deg);}
+    100%{transform:scale(0); opacity:0;}
+}
+
+.gift-box{
+    position:absolute;
+    width:70px;
+    height:70px;
+    background:linear-gradient(145deg,#ff4d6d,#ff2e8a);
+    border-radius:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:34px;
+    animation:pop 0.5s ease;
+    box-shadow:0 10px 25px rgba(255,0,100,0.4);
+}
+
+@keyframes pop{
+    0%{transform:scale(0);}
+    60%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+#message{
+    margin-top:20px;
+    color:white;
+    font-size:20px;
+    min-height:80px;
+}
+
+.particle{
+    position:absolute;
+    animation:up 5s linear forwards;
+}
+
+@keyframes up{
+    from{transform:translateY(100vh); opacity:1;}
+    to{transform:translateY(-120vh); opacity:0;}
+}
+
+/* 💌 信 */
+#letter{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.letter-box{
+    width:80%;
+    max-width:320px;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    color:#333;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.letter-box h2{
+    margin-bottom:10px;
+    color:#ff4d6d;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1 class="title">💖 送给振国 💖</h1>
+<p class="subtitle">点开9个爱心，收下礼物 🎁</p>
+
+<div class="heart-container" id="box"></div>
+
+<div id="message"></div>
+
+<!-- 💌 信 -->
+<div id="letter">
+    <div class="letter-box">
+        <h2>一封信</h2>
+        <p>
+            我知道你一直陪着我。<br><br>
+            我很爱你。<br><br>
+            不要伤害自己，好不好。
+        </p>
+    </div>
+</div>
+
+<script>
+
+const blessings = [
+"愿你每天都能轻松一点 🌿",
+"希望你被温柔对待 💖",
+"你值得所有好事发生 ✨",
+"愿你心情一直明亮 ☀️",
+"生活慢一点也没关系 🍃",
+"好运一直围着你转 🍀",
+"你其实很重要 💕",
+"愿你少一点烦恼 💭",
+"祝你一直顺顺利利 🌸"
+];
+
+const box = document.getElementById("box");
+const letter = document.getElementById("letter");
+
+let openedCount = 0;
+
+/* 9个爱心 */
+for(let i=0;i<9;i++){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+
+    heart.onclick = function(){
+        openHeart(heart,i);
+    }
+
+    box.appendChild(heart);
+}
+
+function openHeart(el,i){
+
+    if(el.classList.contains("break")) return;
+
+    el.classList.add("break");
+
+    const rect = el.getBoundingClientRect();
+
+    setTimeout(()=>{
+        el.style.visibility = "hidden";
+        createGift(rect.left,rect.top,i);
+    },300);
+
+}
+
+function createGift(x,y,i){
+
+    let g = document.createElement("div");
+    g.className = "gift-box";
+    g.style.left = x + "px";
+    g.style.top = y + "px";
+    g.innerHTML = "🎁";
+
+    document.body.appendChild(g);
+
+    g.onclick = function(){
+
+        document.getElementById("message").innerHTML = blessings[i];
+
+        createParticle();
+
+        g.style.transform = "scale(0)";
+        g.style.opacity = "0";
+
+        setTimeout(()=>g.remove(),300);
+
+        openedCount++;
+
+        if(openedCount === 9){
+            setTimeout(()=>{
+                letter.style.display = "flex";
+            },500);
+        }
+    }
+}
+
+function createParticle(){
+    for(let i=0;i<6;i++){
+        let p = document.createElement("div");
+        p.className = "particle";
+        p.innerHTML = ["💖","✨","🍀","🌸"][Math.floor(Math.random()*4)];
+        p.style.left = Math.random()*100 + "%";
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(),5000);
+    }
+}
+
+</script>
+
+</body>
+</html>
